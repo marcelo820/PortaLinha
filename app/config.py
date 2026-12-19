@@ -2,7 +2,7 @@
 from pathlib import Path
 import os
 
-APP_NAME = "Porta Linha"
+APP_NAME = "Analise Raio X"
 
 BASE_DIR = Path(
     os.environ.get("LOCALAPPDATA", Path.home())

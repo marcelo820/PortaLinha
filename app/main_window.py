@@ -3,12 +3,15 @@ import tkinter as tk
 
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
-
 from app import database, file_service, usb_service
+from app.chat_window import ChatWindow
 from app.config import APP_NAME
 
 
-class PortaLinha:
+class AnaliseRaioX:
+
+    def open_ai_assistant(self):
+        ChatWindow(self.root)
 
     def __init__(self, root):
         self.root = root
@@ -41,7 +44,7 @@ class PortaLinha:
 
         subtitle = ttk.Label(
             header,
-            text="Gerenciamento local de arquivos de bordado .DST"
+            text="Gerenciamento local de exames de Raio X DICOM (.DCM)"
         )
         subtitle.pack(anchor="w", pady=(3, 0))
 
@@ -176,6 +179,12 @@ class PortaLinha:
             command=self.show_history
         ).pack(side="right", padx=5)
 
+        ttk.Button(
+            buttons,
+            text="🤖 Assistente IA",
+            command=self.open_ai_assistant
+        ).pack(side="right", padx=5)
+
         # Rodapé
         self.status = ttk.Label(
             self.root,
@@ -279,9 +288,10 @@ class PortaLinha:
     def import_files(self):
 
         selected_files = filedialog.askopenfilenames(
-            title="Selecionar arquivos DST",
+            title="Selecionar exames de Raio X",
             filetypes=[
-                ("Arquivos de bordado DST", "*.dst *.DST")
+            ("Arquivos DICOM", "*.dcm *.DCM"),
+            ("Todos os arquivos", "*.*")
             ]
         )
 
@@ -538,7 +548,7 @@ class PortaLinha:
 
                 messagebox.showwarning(
                     "Atenção",
-                    "Selecione os arquivos DST primeiro.",
+                    "Selecione os exames DICOM primeiro.",
                     parent=window
                 )
 
@@ -569,7 +579,7 @@ class PortaLinha:
                 "exceto pastas reservadas do Windows.\n\n"
                 "A unidade não será formatada.\n\n"
                 f"Serão copiados "
-                f"{len(selected_files)} arquivos DST.\n\n"
+                f"{len(selected_files)} arquivos DICOM.\n\n"
                 "Deseja continuar?",
                 icon="warning",
                 parent=window
@@ -762,6 +772,6 @@ def run_app():
 
     root = tk.Tk()
 
-    PortaLinha(root)
+    AnaliseRaioX(root)
 
     root.mainloop()

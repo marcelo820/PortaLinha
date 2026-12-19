@@ -26,8 +26,8 @@ def validate_file(file_path):
     if not path.is_file():
         raise ValueError("O arquivo selecionado não existe.")
 
-    if path.suffix.lower() != ".dst":
-        raise ValueError("Somente arquivos com extensão .DST são permitidos.")
+    if path.suffix.lower() != ".dcm":
+        raise ValueError("Somente arquivos com extensão .DCM são permitidos.")
 
     return path
 
@@ -52,7 +52,7 @@ def import_file(file_path):
     destination_dir = STORAGE_DIR / file_hash[:2]
     destination_dir.mkdir(parents=True, exist_ok=True)
 
-    destination = destination_dir / f"{file_id}.dst"
+    destination = destination_dir / f"{file_id}.dcm"
     temporary = destination.with_suffix(".tmp")
 
     try:

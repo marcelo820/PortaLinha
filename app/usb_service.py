@@ -143,7 +143,7 @@ def prepare_drive(drive, serial, file_ids):
         if Path(name).name != name:
             raise ValueError("Nome de arquivo inválido.")
 
-        if Path(name).suffix.lower() != ".dst":
+        if Path(name).suffix.lower() != ".dcm":
             raise ValueError("Arquivo não permitido.")
 
         if name.casefold() in names:
